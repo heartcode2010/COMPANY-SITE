@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #F8FAFC;
+    background-color: #070D1F;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #E6007A;
+    outline-offset: 2px;
+  }
+}
+
+.hc-brand-canvas {
+  background-color: #070D1F;
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(230, 0, 122, 0.12) 0%, transparent 55%),
+    radial-gradient(circle at 90% 85%, rgba(0, 82, 255, 0.12) 0%, transparent 55%),
+    linear-gradient(180deg, #070D1F 0%, #0B1229 100%);
+}
+
+.hc-brand-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.hc-brand-card {
+  background: rgba(16, 22, 41, 0.75);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.hc-brand-card:hover {
+  border-color: rgba(230, 0, 122, 0.4);
+  box-shadow: 0 20px 45px -15px rgba(230, 0, 122, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
